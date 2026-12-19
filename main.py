@@ -1,17 +1,26 @@
+"""Smart fridge group-chat line entry for a make.fun bounty."""
+
 import os
 
-LINE = "Family update: fourth 2 AM opening tonight—the leftover noodles you keep staring at in my cold glow have requested a restraining order and witness protection."
-MAX_CHARS = 180
+MESSAGE = (
+    "Family update: fourth 2 AM opening tonight—the leftover noodles "
+    "you keep staring at in my cold glow have requested a restraining "
+    "order and witness protection."
+)
+CAP = 180
 
 
-def main() -> None:
-    assert LINE and "\n" not in LINE and "\r" not in LINE, "entry must be exactly one line"
-    assert len(LINE) <= MAX_CHARS, f"entry is {len(LINE)} chars, limit is {MAX_CHARS}"
-    assert "fourth 2 AM" in LINE and LINE.endswith("."), "line must name the fourth 2 AM opening as one sentence"
+def emit() -> None:
+    """Write the fridge's one sentence where the judge reads it."""
+    assert MESSAGE.strip() == MESSAGE and "  " not in MESSAGE
+    assert "\n" not in MESSAGE and "\r" not in MESSAGE
+    assert len(MESSAGE) <= CAP, len(MESSAGE)
+    assert MESSAGE.startswith("Family update:")
+    assert "fourth 2 AM" in MESSAGE and MESSAGE.endswith(".")
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(MESSAGE)
 
 
 if __name__ == "__main__":
-    main()
+    emit()
